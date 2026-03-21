@@ -18,7 +18,7 @@
     <url desc="Licensing">https://www.gnu.org/licenses/gpl-3.0.html</url>
   </urls>
   <releaseDate>2025-07-30</releaseDate>
-  <version>0.0.2</version>
+  <version>0.0.3</version>
   <develStage>alpha</develStage>
   <compatibility>
     <ver>5.81</ver>
