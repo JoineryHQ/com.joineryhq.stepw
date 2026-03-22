@@ -148,6 +148,6 @@ improvements:
 
 ## Support
 
-Support for this extension is handled under Joinery's ["Active Support" policy](https://joineryhq.com/software-support-levels#active-support).
+Support for this package is handled under Joinery's ["Active Support" policy](https://joineryhq.com/software-support-levels#active-support).
 
-Public issue queue for this extension: [https://github.com/JoineryHQ/com.joineryhq.stepw/issues](https://github.com/JoineryHQ/com.joineryhq.stepw/issues)
+Public issue queue for this package: [https://github.com/JoineryHQ/com.joineryhq.stepw/issues](https://github.com/JoineryHQ/com.joineryhq.stepw/issues)
