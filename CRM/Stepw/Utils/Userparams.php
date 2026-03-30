@@ -69,8 +69,9 @@ class CRM_Stepw_Utils_Userparams {
   private static function getRefererQueryParams($name = '') {
     static $params = [];
     if (empty($params)) {
-      if (!empty($_SERVER['HTTP_REFERER'])) {
-        parse_str(parse_url($_SERVER['HTTP_REFERER'], PHP_URL_QUERY), $params);
+      if ($referer = $_SERVER['HTTP_REFERER']) {
+        $queryString = (parse_url($referer, PHP_URL_QUERY) ?? '');
+        parse_str($queryString, $params);
         // Limit to valid params.
         $validParams = self::getValidParams();
         $params = array_intersect_key($params, array_flip($validParams));
