@@ -152,6 +152,64 @@ class CRM_Stepw_APIWrapper {
   }
 
   /**
+   * API wrapper for 'respond' events on 4.afform.submit
+   *
+   * FLAG_STEPW_AFFORM_BRITTLE
+   *
+   * @param Civi\API\Event\RespondEvent $event
+   */
+  private static function RESPOND_4_afform_submit(Civi\API\Event\RespondEvent $event) {
+    // note: here we will:
+    // - Alter submission response to set step-configured 'redirect' property.
+    //
+    // note: ignore and return if any of:
+    //  - we're not in a stepwise workflow.
+    //
+    // note:val: validate afform.submit respond (referer):
+    //  - Given Step is for this afform ($afformName matches step/option['afformName'])
+    //
+    //  -- VALIDATION FAILURE: throw an exception.
+    //
+
+    if (!CRM_Stepw_Utils_Userparams::isStepwiseWorkflow('referer')) {
+      // We're not in a workflowInstance (per referer), so there's nothing for us to do here.
+      return;
+    }
+
+    $response = $event->getResponse();
+    $request = $event->getApiRequest();
+    $afformName = $request->getName();
+
+    // Validation: on failure we'll throw an exception. Clearly somebody is mucking with params.
+    //
+    // validate: fail if: Given Step is not for this afform.
+    $workflowInstancePublicId = CRM_Stepw_Utils_Userparams::getUserParams('referer', CRM_Stepw_Utils_Userparams::QP_WORKFLOW_INSTANCE_ID);
+    $stepPublicId = CRM_Stepw_Utils_Userparams::getUserParams('referer', CRM_Stepw_Utils_Userparams::QP_STEP_ID);
+    if (!CRM_Stepw_Utils_Validation::stepIsForAfformName($workflowInstancePublicId, $stepPublicId, $afformName)) {
+      throw new CRM_Stepw_Exception("Referenced step is not for this affrom '$afformName', in " . __METHOD__, 'CRM_Stepw_APIWrapper_RESPOND_4.afform.submit_mismatch-afform');
+    }
+
+    // In form submission, there should be exactly one response, and it should be an array of properties for one afform.
+    $afformProperties = $response[0];
+
+    // Build redirect url to our step handler for this workflowInstance
+    // Note: our step handler will, by the time it runs, know that this
+    // form was the most recently submitted step, so it will redirect to the url
+    // for the step subsequent to this one.
+    //
+    $redirectQueryParams = [
+      CRM_Stepw_Utils_Userparams::QP_WORKFLOW_INSTANCE_ID => $workflowInstancePublicId,
+    ];
+    $redirectUrl = CRM_Stepw_Utils_General::buildStepUrl($redirectQueryParams);
+
+    $afformProperties['redirect'] = $redirectUrl;
+
+    // Update the api response with our modified values.
+    $response[0] = $afformProperties;
+    $event->setResponse($response);
+  }
+
+  /**
    * API wrapper for 'respond' events on 4.afform.get
    *
    * FLAG_STEPW_AFFORM_BRITTLE

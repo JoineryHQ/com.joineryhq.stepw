@@ -72,15 +72,6 @@ function stepw_civicrm_pageRun(CRM_Core_Page $page) {
 
     // If we'er still here, it means we'll display the afform page (fresh, not
     // for review/re-submission).
-    // Build redirect url to our step handler for this workflowInstance
-    // Note: our step handler will, by the time it runs, know that this
-    // form was the most recently submitted step, so it will redirect to the url
-    // for the step subsequent to this one.
-    //
-    $redirectQueryParams = [
-      CRM_Stepw_Utils_Userparams::QP_WORKFLOW_INSTANCE_ID => $workflowInstancePublicId,
-    ];
-    $redirectUrl = CRM_Stepw_Utils_General::buildStepUrl($redirectQueryParams);
     // Determine the button label so we can send it to JS.
     // Since this is an afform, we can only support one button label (indeed,
     // there should be only one in the config for this step/option). So we'll
@@ -91,7 +82,6 @@ function stepw_civicrm_pageRun(CRM_Core_Page $page) {
 
     $jsVars = [
       'submitButtonLabel' => $buttonLabel,
-      'redirectUrl' => $redirectUrl,
       'stepAfformSid' => ($stepSubmissionId ?? NULL),
     ];
     CRM_Core_Resources::singleton()->addVars('stepw', $jsVars);

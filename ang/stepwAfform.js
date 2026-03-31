@@ -9,8 +9,6 @@
         if (CRM.vars.stepw) {
           // Set button label per workflow step config.
           $scope.submitButtonLabel = CRM.vars.stepw.submitButtonLabel;
-          // Set redirect property per workflow step config.
-          $scope.$parent.meta.redirect = CRM.vars.stepw.redirectUrl;
         }
         
         // The button should only show under these conditions
