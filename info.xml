@@ -22,6 +22,7 @@
   <develStage>alpha</develStage>
   <compatibility>
     <ver>5.81</ver>
+    <ver>6.0</ver>
   </compatibility>
   <comments>This is a new, undeveloped module</comments>
   <classloader>
