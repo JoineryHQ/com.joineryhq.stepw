@@ -337,7 +337,7 @@ function stepw_civicrm_permission_check($permission, &$granted) {
  * Implements hook_civicrm_unhandled_exception().
  *
  */
-function stepw_civicrm_unhandled_exception(Exception $exception, $request = NULL) {
+function stepw_civicrm_unhandled_exception($exception, $request = NULL) {
   if (is_a($exception, 'CRM_Stepw_Exception')) {
     // If this is our exception, call our own exception handler (this will log message, and redirect to invalid/).
     CRM_Stepw_Utils_General::handleException($exception);
