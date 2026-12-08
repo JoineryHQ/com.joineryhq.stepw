@@ -50,6 +50,7 @@ class CRM_Stepw_Form_Report_WorkflowInstances extends CRM_Report_Form {
         ],
         'filters' => [
           'id' => [
+            'type' => CRM_Utils_Type::T_INT,
             'title' => E::ts('Workflow'),
             'operatorType' => CRM_Report_Form::OP_MULTISELECT,
             'options' => $workflowOptions,
@@ -67,6 +68,8 @@ class CRM_Stepw_Form_Report_WorkflowInstances extends CRM_Report_Form {
         ],
         'filters' => [
           'wi_created' => [
+            'type' => CRM_Utils_Type::T_DATE,
+            'name' => 'created',
             'title' => E::ts('Submission Completed Date/Time'),
             'operatorType' => CRM_Report_Form::OP_DATE,
           ],
