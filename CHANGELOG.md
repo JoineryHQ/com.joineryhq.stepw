@@ -1,3 +1,8 @@
+## v0.0.5
+
+- Bug-fix: report filters must have a 'type' property.
+
+
 ## v0.0.4
 
 - Indicate support for civicrm 6.x
